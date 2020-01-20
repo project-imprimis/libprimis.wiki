@@ -7,6 +7,7 @@ Imprimis is a Tesseract based team shooter which aims to provide focused, balanc
 The engine which Imprimis runs on is the Tesseract engine, a modern deferred shader rendering system which leans heavily on binary space partitioning to define its geometry. As Tesseract is not implemented with the same philosophies as other 3D engines, level building has to be done with awareness of how the engine functions.
 
 [Occlusion](https://github.com/molexted/imprimis/wiki/Occlusion)
+
 [The Octree](https://github.com/molexted/imprimis/wiki/The-Octree)
 
 ## Entities

@@ -22,7 +22,7 @@ A gridpower 5 cube is 4m on edge
 
 etc.
 
-## Deforming cubes on the octree
+## Deforming Cubes on the Octree
 
 Cubes can be deformed by moving their vertices in quantized units of one-eighth of the cube's overall dimensions. This allows for things like simple curvature to be done relatively easily to a reasonable level of detail, but does put finite limits on the amount of detail that curved level geometry can have. This problem is not solvable by smaller and smaller cube sizes; it is an artifact of the definition by which geometry is defined on the level.
 Additionally, the cube deformation quantization requirement means that it is nontrivial to program automatic curve generation programs that can make geometric shapes better than humans can.

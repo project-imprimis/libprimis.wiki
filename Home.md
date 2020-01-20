@@ -2,9 +2,9 @@ Welcome to the imprimis wiki!
 
 Imprimis is a Tesseract based team shooter which aims to provide focused, balanced team gameplay while also being easily modifiable for other gameplay types. As a result, Imprimis strives to be as well documented as possible such that the game can be forked and modified without input from the original developers.
 
-## Gameplay
+## Game Design
 
-Imprimis supports one team-based objective mode only. This is done to ensure that the released product is as easy to use and of as high a quality as can be done with the resources at hand, and to ensure that balance can be well optimized to a single type of game.
+Imprimis supports one team-based objective mode only. This is done to ensure that the released product is as easy to use and of as high a quality as can be done with the resources at hand, and to ensure that balance can be well optimized to a single type of game. For the rationale for the game design, see the [Design Document](https://github.com/molexted/imprimis/blob/master/doc/design.md).
 
 ## Renderer
 

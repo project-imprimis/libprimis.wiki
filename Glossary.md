@@ -1,5 +1,9 @@
 ## Rendering
 
+#### antialiasing
+
+A term for methods which seek to reduce the appearance of aliasing on the rendered output of a renderer. Aliasing is most notably visible as rough stairstep patterns on geometry edges.ss
+
 #### alpha (channel)
 
 In picture storage formats, a fourth channel (aside from the red, green, blue channels for color) is called alpha and stores the transparency of the image. Normal maps in Tesseract can contain an alpha channel to encode parallax information.
@@ -7,7 +11,6 @@ In picture storage formats, a fourth channel (aside from the red, green, blue ch
 #### deferred rendering
 
 A type of rendering pipeline wherein particular physics are calculated and written to individual g-buffers and then composited into the final scene at the end. Deferred renderers can support large numbers of dynamic lights and overcome many of the limiting issues with forward renderers, but at the cost of using a large amount of memory and memory bandwidth for its many g-buffer textures.
-
 #### diffuse
 
 The component of reflection which does not obey the law of reflection; the incoming rays on a diffuse surface have no bearing on the exiting rays' direction. Snow is nearly perfectly diffuse, and many organic substances are nearly entirely diffusely reflecting (like wood, dirt, cloth, and concrete).
@@ -16,9 +19,21 @@ The component of reflection which does not obey the law of reflection; the incom
 
 An encoding of the light-source-direction independent component of a surface. This includes the color information of the texture, and therefore this map is essentially a photograph of the surface in question under completely flat lighting.
 
+#### environment mapping (envmapping)
+
+A static method of saving reflection data, environment maps are locations on a level where the visible surfaces are stored as a picture. These maps of the scene can then be applied to geometry to create a reflection effect, but because environment maps are precomputed and cannot compensate for the parallax of the observer, they cannot be used too sharply (best saved for semi-gloss or eggshell surfaces). Enviornment maps are cheap to render but do consume considerable amounts of memory and memory bandwidth by virtue of their loading of large precomputed maps.
+
+#### fast approximate antialiasing (FXAA)
+
+A type of screenspace antialiasing that runs an edge detection algorithm over the output image and then smears them to reduce aliasing artifacts. FXAA is fast but often blurs out parts of scenes that would more desirably be left sharp.
+
 #### forward rendering
 
 A type of rendering wherein the rendered scene is built up entirely on a single buffer; this saves a large amount of memory bandwidth and space. Many older static 3D engines are forward renderers, including Sauerbraten.
+
+#### global illumination (indirect illumination)
+
+A simulation of diffuse reflection from surfaces lit by primary light sources, global illumination assumes diffuse surfaces in order to approximate the spread of light from brightly lit areas. Global illumination is a very expensive thing to calculate explicitly, requiring the illumination levels of all surrounding surfaces, and so in the Tesseract engine is approximated by the Radiance Hints algorithm.
 
 #### normal
 
@@ -47,6 +62,10 @@ The mathematical equation which characterizes the optical properties of a point 
 #### screenspace
 
 Screenspace effects are those which do not rely on the definition of the geometry making up the level, just the camera-dependent view of them that the renderer has already rasterized. Screenspace effects have to usually cheat to approximate the physics they attempt to capture, but are usually much faster than doing things "the right way".
+
+#### screenspace reflection
+
+A way of approximating reflections using only data onscreen, screenspace reflection is very cheap but has severe artifact problems in many circumstances. Because SSR relies only on the data projected onto the screen, geometry faces which have their reflected sources out of the camera's view have no information which they can composite.
 
 #### solid angle
 

@@ -42,6 +42,10 @@ A vector pointing perpendicular to a surface. A normal vector is essential in ca
 #### normal mapping
 
 A technique for storing high resolution normal vector information for a surface as three channels in a standard image format. Normal maps allow for approximation of an object's optical properties without an excessive number of polygons.
+
+#### multisample antialiasing
+
+A technique wherein the information of where geometry on the level is located is used to identify and blur edges. While this technique is highly effective, on a deferred renderer MSAA is very expensive and wasteful; as a result, many newer antialiasing techniques which are done in screenspace have superceded multisample AA on modern engines. Tesseract supports MSAA despite being a deferred renderer, but this mode should basically be restricted for maximum-settings screenshots.
  
 #### octree
 
@@ -78,6 +82,16 @@ Reflections which obey the *law of reflection* on a large scale. The law of refl
 #### specular mapping
 
 A technique for storing detail specular intensity information for a surface using a single-channel height map. This single channel is usually stored as a grayscale image file.
+
+#### (enhanced) subpixel morphological antialiasing (SMAA)
+
+A form of screenspace antialiasing where sections of the previous frame (like in temporal antialiasing) are used along with pattern detection of edges in order to cheaply antialias at a reasonable quality without the issues of ghosting. SMAA relies on detection of particular aliasing patterns in order to find areas to smooth, helping ameliorate issues with AA methods like FXAA which can be heavy-handed. 
+
+#### temporal quincunx antialiasing (TQAA)
+
+A form of screenspace antialiasing wherein a frame is aliased with the previous frame offset by a half pixel. This works well for slow moving background geometry where the results can be nearly as good as lower levels of MSAA, but fast-moving objects cannot be antialiased in this way. Tesseract's implementation of TQAA is largely to facilitate the implementation of Tesseract's most generally useful SMAA, outlined above.
+
+The "quincunx" in TQAA refers to the cross shape (like the 5 pips when rolling a 5 on a 6-sided die) formed by half-pixel offsets between the current and previous frame.
 
 #### parallax
 

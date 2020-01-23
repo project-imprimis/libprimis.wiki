@@ -1,5 +1,7 @@
 Tesseract, by virtue of its system wherein the level is recursively divided into cubical volumes, has a relatively simple time performing occlusion checks on the level.
 
+Unlike vanilla Tesseract or Cube/Cube2 based games, Imprimis no longer supports precomputed PVS (potentially visible set), as any GPUs that do not support hardware occlusion are not remotely adequate to run the game anyways.
+
 ## What is Occlusion?
 
 Occlusion is the act of the game removing faces which have no use to the camera's view of the final image. While there is distance-based occlusion in open-world engines (think Skyrim), with the size of levels in Imprimis this extra step has not been taken. In Imprimis, only faces explicitly not visible are occluded and removed from the scene so that they do not waste performance.

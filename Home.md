@@ -18,6 +18,8 @@ This section confines itself to engine parts which are not a part of learning th
 
 A lot goes on in the engine aside from the rendering pipeline. Things like client-server behavior, physics, sound, and similar functionality will be documented here.
 
+[Netcode Overview](https://github.com/molexted/imprimis/wiki/Netcode-Overview)
+
 ## Level Editing
 
 As opposed to the aforementioned section about the mechanics of the Tesseract engine, the level editing section is intended to provide more concrete explanations of how to do things in the engine. Understanding of the game's renderer at a more general level, however, is highly recommended for those who wish to make performant maps.

@@ -40,6 +40,8 @@ The majority of the level is made up of geometry comprised of cubical subdivisio
 
 Tesseract supports a handful of materials which can be applied on a cube-by-cube basis around the map. Some of these are visible and some are not, but all of them are useful tools to have to make a good level.
 
+[Edit Materials](https://github.com/molexted/imprimis/wiki/Edit-Materials)
+
 ### Environment Settings 
 
 Tesseract supports simple procedurally generated atmospheres as skyboxes along with standard static skyboxes. Additionally, Tesseract supports directed sunlight, ambient, and other light effect options to build an appropriate ambiance for a wide variety of maps. 
